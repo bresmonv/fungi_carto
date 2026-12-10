@@ -20,7 +20,6 @@ Created on Thu Dec 10 16:45:12 2026
 
 import requests
 import json
-
 import numpy as np
 import pandas as pd
 
@@ -82,7 +81,7 @@ way_points = [int(total_length*(x/10.0)) for x in p]
 
 df_funguild = pd.DataFrame(db)
 
-df_symbio = df_funguild.where(df_funguild['trophicMode'] == 'Symbiotroph')
+df_symbio = df_funguild.where(df_funguild['trophicMode'].str.contains('Symbiotroph'))
 
 
 
@@ -104,3 +103,5 @@ df_symbio = df_funguild.where(df_funguild['trophicMode'] == 'Symbiotroph')
 
 
 
+
+# %%
