@@ -35,3 +35,4 @@ x.path
 x.img # None
 import mapbox_vector_tile
 mapbox_vector_tile.decode(x.response.content)
+

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # -*- coding: utf-8 -*-
 """
 Created on Thu Dec 10 16:45:12 2026
@@ -21,6 +20,9 @@ Created on Thu Dec 10 16:45:12 2026
 
 import requests
 import json
+
+import numpy as np
+import pandas as pd
 
 # %%
 
@@ -74,4 +76,31 @@ total_length = len(f_database) #length of the database
 p = range(1,11)
 
 way_points = [int(total_length*(x/10.0)) for x in p]
+
+# %%
+
+
+df_funguild = pd.DataFrame(db)
+
+df_symbio = df_funguild.where(df_funguild['trophicMode'] == 'Symbiotroph')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
