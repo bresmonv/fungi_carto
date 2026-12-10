@@ -82,9 +82,10 @@ way_points = [int(total_length*(x/10.0)) for x in p]
 
 df_funguild = pd.DataFrame(db)
 
-df_symbio = df_funguild.where(df_funguild['trophicMode'] == 'Symbiotroph')
+# keeping only Symbiotrophs
+df_symbio = df_funguild.where(df_funguild['trophicMode'].str.contains('Symbiotroph')).dropna()
 
-df_symbio = df_symbio.dropna()
+
 
 
 
