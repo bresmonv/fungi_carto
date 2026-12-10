@@ -84,7 +84,7 @@ df_funguild = pd.DataFrame(db)
 
 df_symbio = df_funguild.where(df_funguild['trophicMode'] == 'Symbiotroph')
 
-
+df_symbio = df_symbio.dropna()
 
 
 
