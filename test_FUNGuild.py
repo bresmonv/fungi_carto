@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # -*- coding: utf-8 -*-
 """
 Created on Thu Dec 10 16:45:12 2026
@@ -23,7 +24,11 @@ import json
 
 # %%
 
+
 url = 'http://www.stbates.org/funguild_db_2.php'
+
+print('Connecting with FUNGuild database ...')
+
 db_url = requests.get(url)
 #db_url = db_url.content.decode('utf-8').split('\n')[6].strip('[').strip(']</body>').replace('} , {', '} \n {').split('\n')
 db_url = db_url.content.decode('utf-8')
@@ -67,4 +72,6 @@ funguild_header = funguild_header.split('\t')
 total_length = len(f_database) #length of the database
 
 p = range(1,11)
+
 way_points = [int(total_length*(x/10.0)) for x in p]
+
