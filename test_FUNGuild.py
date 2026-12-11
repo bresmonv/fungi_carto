@@ -92,6 +92,23 @@ def research_taxoLevel(taxoLevel):
     # grouped.filter(lambda x: x['taxonomicLevel']==taxoLevel)
     return df_symbio.where(df_symbio['taxonomicLevel']==taxoLevel).dropna()
 
+# %% Searching for a specific taxonomic name
+
+def research_taxoName(taxoName):
+    
+    result = df_symbio.where(df_symbio['taxon'].str.contains(taxoName)).dropna()
+    return result[['taxon', 'trophicMode', 'taxonomicLevel']]
+
+# %%
+
+
+
+# %% a faire
+
+# retirer des colonnes
+# dictionnaire entre les valeurs de taxonomicLevel et leur signification
+# est-ce que research_taxoName marchde vraiment ?
+
 
 
 
