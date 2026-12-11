@@ -11,6 +11,8 @@ out.path
 out.img
 out.plot()
 
+# %%
+
 # srs
 maps.map(taxonKey = 2480498, year = 2010, srs = "EPSG:3857")
 # bin
@@ -26,7 +28,9 @@ maps.map(taxonKey = 2480498, year = 2010,
   basisOfRecord = ["HUMAN_OBSERVATION", "LIVING_SPECIMEN"],
   hexPerTile = 500, bin = "hex").plot()
 
+# %%
 # map vector tiles, gives back raw bytes
+
 from pygbif import maps
 x = maps.map(taxonKey = 2480498, year = 2010,
   format = ".mvt")

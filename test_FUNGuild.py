@@ -20,7 +20,7 @@ Created on Thu Dec 10 16:45:12 2026
 
 import requests
 import json
-import numpy as np
+# import numpy as np
 import pandas as pd
 
 # %%
@@ -85,6 +85,12 @@ df_funguild = pd.DataFrame(db)
 df_symbio = df_funguild.where(df_funguild['trophicMode'].str.contains('Symbiotroph')).dropna()
 
 
+# %% Searching for 1 specific taxonomic level
+
+def research_taxoLevel(taxoLevel):
+    # grouped = df_symbio.groupby('taxonomicLevel')
+    # grouped.filter(lambda x: x['taxonomicLevel']==taxoLevel)
+    return df_symbio.where(df_symbio['taxonomicLevel']==taxoLevel).dropna()
 
 
 
