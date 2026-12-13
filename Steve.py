@@ -138,61 +138,70 @@ endophyte = symbio_families.where(symbio_families['guild'].str.contains('Endophy
 lichenized = symbio_families.where(symbio_families['guild'].str.contains('Lichenized')).dropna()
 
 
-# %% Matching COL key for Arbuscuar Mycorrhizal
 
-matching_arb = dict()
-for fam in arbuscular.index:
-    print(fam)
-    name = arbuscular['taxon'][fam]
-    matching_arb[name] = usage(name)
+# the following code ↓ should be run only once to have 4 .csv files
+# containing dictionnaries with taxonomic Keys
 
-# %% Matching COL key for Ectomycorrhizal
+# # %% Matching COL key for Arbuscuar Mycorrhizal
 
-matching_ect = dict()
-for fam in ectomycorrhizal.index:
-    print(fam)
-    name = ectomycorrhizal['taxon'][fam]
-    matching_ect[name] = usage(name)
+# matching_arb = dict()
+# for fam in arbuscular.index:
+#     print(fam)
+#     name = arbuscular['taxon'][fam]
+#     matching_arb[name] = usage(name)
 
-# %% Matching COL key for Endophyte
+# # %% Matching COL key for Ectomycorrhizal
 
-matching_end = dict()
-for fam in endophyte.index:
-    print(fam)
-    name = endophyte['taxon'][fam]
-    matching_end[name] = COL(name)
+# matching_ect = dict()
+# for fam in ectomycorrhizal.index:
+#     print(fam)
+#     name = ectomycorrhizal['taxon'][fam]
+#     matching_ect[name] = usage(name)
 
-# %% Matching COL key for Lichenized
+# # %% Matching COL key for Endophyte
 
-matching_lic = dict()
-for fam in lichenized.index:
-    print(fam)
-    name = lichenized['taxon'][fam]
-    matching_lic[name] = COL(name)
+# matching_end = dict()
+# for fam in endophyte.index:
+#     print(fam)
+#     name = endophyte['taxon'][fam]
+#     matching_end[name] = COL(name)
 
-# %%
+# # %% Matching COL key for Lichenized
 
+# matching_lic = dict()
+# for fam in lichenized.index:
+#     print(fam)
+#     name = lichenized['taxon'][fam]
+#     matching_lic[name] = COL(name)
 
-with open('matching_arb_pasCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_arb.keys())  # Write header
-    writer.writerow(matching_arb.values())  # Write values
-
-with open('matching_ect_pasCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_ect.keys())  # Write header
-    writer.writerow(matching_ect.values())  # Write values
-
-with open('matching_end_pasCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_end.keys())  # Write header
-    writer.writerow(matching_end.values())  # Write values
-
-with open('matching_licp_asCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_lic.keys())  # Write header
-    writer.writerow(matching_lic.values())  # Write values
+# # %%
 
 
+# with open('matching_arb_pasCOL.csv', mode='w', newline='') as file:
+#     writer = csv.writer(file)
+#     writer.writerow(matching_arb.keys())  # Write header
+#     writer.writerow(matching_arb.values())  # Write values
 
+# with open('matching_ect_pasCOL.csv', mode='w', newline='') as file:
+#     writer = csv.writer(file)
+#     writer.writerow(matching_ect.keys())  # Write header
+#     writer.writerow(matching_ect.values())  # Write values
+
+# with open('matching_end_pasCOL.csv', mode='w', newline='') as file:
+#     writer = csv.writer(file)
+#     writer.writerow(matching_end.keys())  # Write header
+#     writer.writerow(matching_end.values())  # Write values
+
+# with open('matching_licp_asCOL.csv', mode='w', newline='') as file:
+#     writer = csv.writer(file)
+#     writer.writerow(matching_lic.keys())  # Write header
+#     writer.writerow(matching_lic.values())  # Write values
+
+
+# %% read the csv files
+
+dict_arb = pd.read_csv('matching_arb_pasCOL.csv').to_dict()
+dict_ect = pd.read_csv('matching_ect_pasCOL.csv').to_dict()
+dict_end = pd.read_csv('matching_end_pasCOL.csv').to_dict()
+dict_lic = pd.read_csv('matching_licp_asCOL.csv').to_dict()
 
