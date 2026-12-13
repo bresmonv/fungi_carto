@@ -2,7 +2,7 @@
 """
 Created on Sun Dec 13 11:31:57 2026
 
-@author: edes
+@author: Eli Desnyder, Chloé Bres
 """
 
 # %% Librairies
@@ -20,6 +20,9 @@ import json
 
 import csv
 
+#maps libraries
+import folium
+from folium.plugins import GroupedLayerControl
 
 
 # %% import FUNGuild data
@@ -160,7 +163,7 @@ matching_end = dict()
 for fam in endophyte.index:
     print(fam)
     name = endophyte['taxon'][fam]
-    matching_end[name] = COL(name)
+    matching_end[name] = usage(name)
 
 # %% Matching COL key for Lichenized
 
@@ -168,7 +171,7 @@ matching_lic = dict()
 for fam in lichenized.index:
     print(fam)
     name = lichenized['taxon'][fam]
-    matching_lic[name] = COL(name)
+    matching_lic[name] = usage(name)
 
 # %%
 
@@ -194,5 +197,70 @@ with open('matching_licp_asCOL.csv', mode='w', newline='') as file:
     writer.writerow(matching_lic.values())  # Write values
 
 
+# %%
+
+m = folium.Map(location=[48.1, -1.7], zoom_start=4, tiles=None)
+folium.TileLayer(
+    tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+    attr="Esri", name="Esri Topo",
+).add_to(m)
+print("basemap")
+
+def layer_gbif(layer_name,TAXON_KEY,style, temp_layer):
+    return folium.TileLayer(
+        tiles=("https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@2x.png"
+               f"?srs=EPSG:3857&bin=hex&style={style}&basisOfRecord=HUMAN_OBSERVATION&taxonKey={TAXON_KEY}"),
+        attr="GBIF",
+        name=layer_name,
+        overlay=True,
+        opacity=0.5,
+    ).add_to(temp_layer)
 
 
+# Layer A: Arbuscular mycorrhiza
+layer_arb = folium.FeatureGroup(name="Arbuscular Mycorrhiza", overlay=True, show=True)
+style_arb = "purpleYellow-noborder.poly"
+
+for cle in matching_arb:
+    layer_gbif(cle, matching_arb.get(cle), style_arb,layer_arb)
+
+layer_arb.add_to(m)
+
+# Layer B: Ectomycorrhiza
+layer_ect = folium.FeatureGroup(name="Ectomycorrhiza", overlay=True, show=True)
+style_ect = "iNaturalist.poly"
+
+for cle in matching_ect:
+    layer_gbif(cle, matching_ect.get(cle), style_ect,layer_ect)
+
+layer_ect.add_to(m)
+
+
+# Layer C: Endophytes
+layer_end = folium.FeatureGroup(name="Endophytes", overlay=True, show=True)
+style_end = "classic-noborder.poly"
+
+for cle in matching_end:
+    layer_gbif(cle, matching_end.get(cle), style_end,layer_end)
+
+layer_end.add_to(m)
+
+# Layer D: Lichenized
+layer_lic = folium.FeatureGroup(name="Lichenized", overlay=True, show=True)
+style_lic = "green2-noborder.poly"
+
+for cle in matching_lic:
+    layer_gbif(cle, matching_lic.get(cle), style_lic,layer_lic)
+
+layer_lic.add_to(m)
+
+
+
+folium.LayerControl(collapsed=False).add_to(m)
+GroupedLayerControl(
+    groups={"Taxa": [layer_arb, layer_ect, layer_end, layer_lic]},
+    exclusive_groups=True,                        
+    collapsed=False,
+).add_to(m)
+m.save("fungi.html")
+# %%
