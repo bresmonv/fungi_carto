@@ -18,6 +18,8 @@ import pandas as pd
 import requests
 import json
 
+import csv
+
 
 
 # %% import FUNGuild data
@@ -122,7 +124,8 @@ symbio_families = research_taxoLevel(9)
 def COL(taxon):
     return species.name_backbone(scientificName=taxon, kingdom="Fungi")['usage']['key']
 
-
+def usage(taxon):
+    return species.name_usage(name= taxon, rank="FAMILY")['results'][0]['key']
 
 # %% Group by ecological guild
 # We create dataframes containing only 1 type of guild.
@@ -139,8 +142,9 @@ lichenized = symbio_families.where(symbio_families['guild'].str.contains('Lichen
 
 matching_arb = dict()
 for fam in arbuscular.index:
+    print(fam)
     name = arbuscular['taxon'][fam]
-    matching_arb[name] = COL(name)
+    matching_arb[name] = usage(name)
 
 # %% Matching COL key for Ectomycorrhizal
 
@@ -148,7 +152,7 @@ matching_ect = dict()
 for fam in ectomycorrhizal.index:
     print(fam)
     name = ectomycorrhizal['taxon'][fam]
-    matching_ect[name] = COL(name)
+    matching_ect[name] = usage(name)
 
 # %% Matching COL key for Endophyte
 
@@ -168,25 +172,23 @@ for fam in lichenized.index:
 
 # %%
 
-import csv
 
-
-with open('matching_arb.csv', mode='w', newline='') as file:
+with open('matching_arb_pasCOL.csv', mode='w', newline='') as file:
     writer = csv.writer(file)
     writer.writerow(matching_arb.keys())  # Write header
     writer.writerow(matching_arb.values())  # Write values
 
-with open('matching_ect.csv', mode='w', newline='') as file:
+with open('matching_ect_pasCOL.csv', mode='w', newline='') as file:
     writer = csv.writer(file)
     writer.writerow(matching_ect.keys())  # Write header
     writer.writerow(matching_ect.values())  # Write values
 
-with open('matching_end.csv', mode='w', newline='') as file:
+with open('matching_end_pasCOL.csv', mode='w', newline='') as file:
     writer = csv.writer(file)
     writer.writerow(matching_end.keys())  # Write header
     writer.writerow(matching_end.values())  # Write values
 
-with open('matching_lic.csv', mode='w', newline='') as file:
+with open('matching_licp_asCOL.csv', mode='w', newline='') as file:
     writer = csv.writer(file)
     writer.writerow(matching_lic.keys())  # Write header
     writer.writerow(matching_lic.values())  # Write values
