@@ -11,14 +11,13 @@ Created on Sun Dec 13 11:31:57 2026
 # import pygbif
 
 from pygbif import species
-from pygbif import occurrences as occ
+# from pygbif import occurrences as occ
 
 import pandas as pd
 
 import requests
 import json
 
-import csv
 
 #maps libraries
 import folium
@@ -141,6 +140,10 @@ endophyte = symbio_families.where(symbio_families['guild'].str.contains('Endophy
 lichenized = symbio_families.where(symbio_families['guild'].str.contains('Lichenized')).dropna()
 
 
+
+# the following code ↓ should be run only once to have 4 .csv files
+# containing dictionnaries with taxonomic Keys
+
 # %% Matching COL key for Arbuscuar Mycorrhizal
 
 matching_arb = dict()
@@ -157,6 +160,7 @@ for fam in ectomycorrhizal.index:
     name = ectomycorrhizal['taxon'][fam]
     matching_ect[name] = usage(name)
 
+
 # %% Matching COL key for Endophyte
 
 matching_end = dict()
@@ -166,35 +170,13 @@ for fam in endophyte.index:
     matching_end[name] = usage(name)
 
 # %% Matching COL key for Lichenized
-
 matching_lic = dict()
 for fam in lichenized.index:
     print(fam)
     name = lichenized['taxon'][fam]
     matching_lic[name] = usage(name)
 
-# %%
 
-
-with open('matching_arb_pasCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_arb.keys())  # Write header
-    writer.writerow(matching_arb.values())  # Write values
-
-with open('matching_ect_pasCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_ect.keys())  # Write header
-    writer.writerow(matching_ect.values())  # Write values
-
-with open('matching_end_pasCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_end.keys())  # Write header
-    writer.writerow(matching_end.values())  # Write values
-
-with open('matching_licp_asCOL.csv', mode='w', newline='') as file:
-    writer = csv.writer(file)
-    writer.writerow(matching_lic.keys())  # Write header
-    writer.writerow(matching_lic.values())  # Write values
 
 
 # %%
