@@ -11,6 +11,7 @@ Created on Sun Dec 13 11:31:57 2026
 # import pygbif
 
 from pygbif import species
+from pygbif import occurrences as occ
 
 import pandas as pd
 
@@ -91,8 +92,39 @@ df_symbio_genus = research_taxoLevel(13)
 # %% Match using COL Extended Release (default)
 
 matching = df_symbio_genus[['taxon']]
-matching['COL'] = species.name_backbone(scientificName=df_symbio_genus['taxon'])['usage']['key']
+matching['COL'] = '0'
+# matching['COL'] = species.name_backbone(scientificName=matching['taxon'], kingdom="Fungi")['usage']['key']
+# theorically should work but connection aborted
 
 
-# key = species.name_backbone(scientificName="Helianthus annuus", kingdom="Plantae")['usage']['key']
 
+# %%
+
+for genus in matching.index:
+    print(genus)
+    matching['COL'][genus] = species.name_backbone(scientificName=matching['taxon'][genus], kingdom="Fungi")['usage']['key']
+
+# %%
+matching.to_csv('matching_COL.csv', index_label='taxon')
+
+# test = len(matching)/10
+# df_test = matching[0:int(test)]
+# df_test['COL'] = species.name_backbone(scientificName=df_test['taxon'], kingdom="Fungi")['usage']['key']
+
+
+
+# %% Group by ecological guild
+# We create dataframes containing only 1 type of guild.
+# We decided to focus only on 4 guildes (ectomycorrhizal, lichenized, arbuscular and endophyte)
+
+
+ectomycorrhizal = df_symbio_genus.where(df_symbio_genus['guild'].str.contains('Ectomycorrhizal')).dropna()
+
+lichenized = df_symbio_genus.where(df_symbio_genus['guild'].str.contains('Lichenized')).dropna()
+
+arbuscular = df_symbio_genus.where(df_symbio_genus['guild'].str.contains('Arbuscular')).dropna()
+
+endophyte = df_symbio_genus.where(df_symbio_genus['guild'].str.contains('Endophyte')).dropna()
+
+#♦ Just another test
+# df_symbio_genus = df_symbio_genus.groupby("guild")
