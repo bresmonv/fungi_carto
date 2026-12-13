@@ -4,7 +4,7 @@ from folium.plugins import GroupedLayerControl
 m= folium.Map(
     tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
     attr="Esri", name="Esri Topo")
-print("baseline")
+print("basemap")
 # TAXON_KEY ="2480498"
 
 def layer_gbif(layer_name,TAXON_KEY,style):
@@ -16,17 +16,21 @@ def layer_gbif(layer_name,TAXON_KEY,style):
         overlay=True,
         opacity=0.8,
     ).add_to(m)
-print("added")
+
 
 # Layer A: Arbuscular mycorrhiza
 layer_arb = folium.FeatureGroup(name="Arbuscular Mycorrhiza", overlay=True, show=True)
-style= "purpleHeat.point"
-layer_gbif(genus_key("Amanita"), matching_arb).add_to(layer_a)
+style_arb= "purpleHeat.point"
+
+for cle in matching_arb:
+    layer_gbif(cle, matching_arb.get(cle), style_arb).add_to(layer_arb)
+
+
 layer_gbif(genus_key("Boletus"), matching_arb).add_to(layer_a)
 
 
 layer_arb.add_to(m)
-layer_b.add_to(m)
+layer_b.add_to(m) 
 
 folium.LayerControl(collapsed=False).add_to(m)   # controls the basemap
 GroupedLayerControl(
